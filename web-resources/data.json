@@ -60,6 +60,15 @@
         "category": "navigation"
       },
       {
+        "link": "restApiReference/individual-investment-account-rest-api-swagger.json",
+        "description": "REST Open API Specification",
+        "anchor": "REST_Open_API_Specification",
+        "type": "API File",
+        "environment": "PIT Current Version",
+        "dateLastUpdated": "24/11/2026",
+        "category": "navigation"
+      },
+      {
         "link": "restguide",
         "description": "REST Web Service Integration Guide",
         "anchor": "REST_Integration_Guide",
