@@ -51,6 +51,15 @@
         "category": "navigation"
       },
       {
+        "link": "restApiReference/iia-schema.html",
+        "description": "REST API Reference",
+        "anchor": "REST_API_Reference",
+        "type": "Link",
+        "environment": "PIT Current Version",
+        "dateLastUpdated": "24/11/2026",
+        "category": "navigation"
+      },
+      {
         "link": "restguide",
         "description": "REST Web Service Integration Guide",
         "anchor": "REST_Integration_Guide",

@@ -1,0 +1,568 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Individual Investment Account REST API",
+    "version": "v0.1",
+	"description": "REST API to enable providers of Individual Investment Accounts to submit details relating to investor accounts .",
+	"contact": {
+      "name": "Individual Investment Account Schema Support",
+      "url": "https://revenue-ie.github.io/investment-account-documentation/",
+      "email": "investmentaccounttechnicalgroup@revenue.ie"
+    }
+  },
+  "host": "softwaretest.ros.ie",
+  "basePath": "/individual-investment-account/v1/rest",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/v1/rest/handshake": {
+      "post": {
+        "tags": [
+          "handshake-controller"
+        ],
+        "summary": "Create an account",
+        "description": "Create an Individual Investment Account for an investor",
+        "operationId": "handshake",
+		"parameters": [
+          {
+            "name": "softwareUsed",
+            "in": "query",
+            "description": "Name of third party software product.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "softwareVersion",
+            "in": "query",
+            "description": "Version of third party software product.",
+            "required": true,
+            "type": "string"
+          },
+		  {
+            "name": "accountProviderRegistrationNumber ",
+            "in": "query",
+            "description": "Account Provider’s Investment Account tax registration number. Conditionally optional, required if submission is filed using an agent cert.",
+            "required": false,
+            "type": "string"
+          },
+		  {
+            "name": "agentTain",
+            "in": "query",
+            "description": "Tax Advisor Identification Number. Conditionally optional, required if submission is filed using an agent cert.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authentication succeeded",
+            "schema": {
+              "$ref": "#/components/schemas/HandshakeResponse"
+            }
+          },
+          "400": {
+            "description": "Validation failed or request body missing/malformed"
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "403": {
+            "description": "Authenticated but not permitted"
+          },
+          "415": {
+            "description": "Content type must be application/json"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/v1/rest/account/eligibility": {
+      "post": {
+        "tags": [
+          "individual-investment-account-controller"
+        ],
+        "summary": "Check an investors eligibility",
+        "description": "Check the eligibility of an investor for a Individual Investment Account",
+        "operationId": "eligibilityCheck",
+		"parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/EligibilityRequest"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EligibilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Eligibility result"
+          },
+          "400": {
+            "description": "Validation failed or request body missing/malformed",
+			"schema": {
+			  "$ref": "#/components/schemas/ErrorResponse"
+			}
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+			"schema": {
+			  "$ref": "#/components/schemas/ErrorResponse"
+			}
+          },
+          "403": {
+            "description": "Authenticated but not permitted",
+			"schema": {
+			  "$ref": "#/components/schemas/ErrorResponse"
+			}
+          },
+		  "404": {
+            "description": "Customer ineligible for Individual Investment Account"
+          },
+          "415": {
+            "description": "Content type must be application/json",
+			"schema": {
+			  "$ref": "#/components/schemas/ErrorResponse"
+			}
+          },
+          "500": {
+            "description": "Unexpected error",
+			"schema": {
+			  "$ref": "#/components/schemas/ErrorResponse"
+			}
+          }
+        }
+      }
+    },
+    "/v1/rest/account/create": {
+      "post": {
+        "tags": [
+          "individual-investment-account-controller"
+        ],
+        "summary": "Create an account",
+        "description": "Create an Individual Investment Account for an investor",
+        "operationId": "createAccount",
+		"parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CreateAccountRequest"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Account created",
+                "schema": {
+                  "$ref": "#/components/schemas/IiaResponse"
+                }
+          },
+          "400": {
+            "description": "Validation failed or request body missing/malformed",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          },
+          "403": {
+            "description": "Authenticated but not permitted",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          },
+          "415": {
+            "description": "Content type must be application/json",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          },
+          "500": {
+            "description": "Unexpected error",
+                "schema": {
+                  "$ref": "#/components/schemas/IiaResponse"
+                }
+          }
+        }
+      }
+    },
+    "/v1/rest/account/close": {
+      "post": {
+        "tags": [
+          "individual-investment-account-controller"
+        ],
+        "summary": "Close an account",
+        "description": "Close an Individual Investment Account for an investor",
+        "operationId": "closeAccount",
+		"parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CloseAccountRequest"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseAccountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Account closed",
+                "schema": {
+                  "$ref": "#/components/schemas/IiaResponse"
+                }
+          },
+          "400": {
+            "description": "Validation failed or request body missing/malformed",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          },
+          "403": {
+            "description": "Authenticated but not permitted",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          },
+          "415": {
+            "description": "Content type must be application/json",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          },
+          "500": {
+            "description": "Unexpected error",
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HandshakeResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TransferAccountRequest": {
+        "type": "object",
+        "properties": {
+          "providerRegNumber": {
+            "type": "string",
+            "description": "The tax registration number of the provider",
+            "example": "01234567AB",
+            "minLength": 1
+          },
+          "currentProviderRef": {
+            "type": "string",
+            "description": "Current provider reference",
+            "example": "7051689d-7646-4b29-96b0-9e5fedc04c79",
+            "minLength": 1
+          },
+          "providerRef": {
+            "type": "string",
+            "description": "New provider reference",
+            "example": "7051689d-7646-4b29-96b0-9e5fedc04c79",
+            "minLength": 1
+          },
+          "newProviderRef": {
+            "type": "string",
+            "example": "7051689d-7646-4b29-96b0-9e5fedc04c79",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "currentProviderRef",
+          "newProviderRef",
+          "providerRef",
+          "providerRegNumber"
+        ]
+      },
+      "IiaResponse": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "error": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          }
+        }
+      },
+      "FieldError": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Address": {
+        "type": "object",
+        "properties": {
+          "addressLines": {
+            "$ref": "#/components/schemas/AddressLines",
+            "description": "Address line components"
+          },
+          "county": {
+            "type": "string",
+            "description": "County name",
+            "example": "Cavan",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "eircode": {
+            "type": "string",
+            "description": "Irish Eircode",
+            "example": "A12 BC34",
+            "minLength": 1,
+            "pattern": "^[A-Z0-9]{3}\\s?[A-Z0-9]{4}$"
+          }
+        },
+        "required": [
+          "county",
+          "eircode"
+        ]
+      },
+      "AddressLines": {
+        "type": "object",
+        "properties": {
+          "addressLine1": {
+            "type": "string",
+            "description": "First line of the address",
+            "example": "123 Fake St",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "addressLine2": {
+            "type": "string",
+            "description": "Second line of the address",
+            "example": "Some Road",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "addressLine3": {
+            "type": "string",
+            "description": "Third line of the address",
+            "example": "The Town",
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+		"required": [
+          "addressLine1",
+          "addressLine2"
+        ]
+      },
+      "EligibilityRequest": {
+        "type": "object",
+        "properties": {
+          "investorRegNumber": {
+            "type": "string",
+            "description": "The tax registration number of the investor",
+            "example": "01234567AB",
+            "minLength": 1,
+            "pattern": "^\\d{7,8}[A-Z]{1,2}$"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "John",
+            "minLength": 1
+          },
+          "surname": {
+            "type": "string",
+            "example": "Smith",
+            "minLength": 1
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address",
+            "description": "The address object containing address lines, county, and eircode"
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "example": "01/01/1970",
+            "minLength": 1,
+			"description": "Investor's date of birth (DD/MM/YYYY)"
+          }
+        },
+        "required": [
+          "address",
+          "dateOfBirth",
+          "firstName",
+          "investorRegNumber",
+          "startDate",
+          "surname"
+        ]
+      },
+      "CreateAccountRequest": {
+        "type": "object",
+        "properties": {
+          "providerRegNumber": {
+            "type": "string",
+            "description": "The tax registration number of the provider",
+            "example": "01234567AB",
+            "minLength": 1,
+            "pattern": "^\\d{7,8}[A-Z]{1,2}$"
+          },
+          "investorRegNumber": {
+            "type": "string",
+            "description": "The tax registration number of the investor",
+            "example": "01234567AB",
+            "minLength": 1,
+            "pattern": "^\\d{7,8}[A-Z]{1,2}$"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "John",
+            "minLength": 1
+          },
+          "surname": {
+            "type": "string",
+            "example": "Smith",
+            "minLength": 1
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address",
+            "description": "The address object containing address lines, county, and eircode"
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "example": "01/01/1970",
+            "minLength": 1,
+			"description": "Investor's date of birth (DD/MM/YYYY)"
+          },
+          "startDate": {
+            "type": "string",
+            "example": "01/01/2027",
+            "minLength": 1,
+			"description": "Account start date (DD/MM/YYYY)"
+          }
+        },
+        "required": [
+          "address",
+          "dateOfBirth",
+          "firstName",
+          "investorRegNumber",
+          "providerRegNumber",
+          "startDate",
+          "surname"
+        ]
+      },
+      "CloseAccountRequest": {
+        "type": "object",
+        "properties": {
+          "providerRegNumber": {
+            "type": "string",
+            "description": "The tax registration number of the provider",
+            "example": "01234567AB",
+            "minLength": 1,
+			"pattern": "^\\d{7,8}[A-Z]{1,2}$"
+          },
+          "investorRegNumber": {
+            "type": "string",
+            "description": "The tax registration number of the investor",
+            "example": "01234567AB",
+            "minLength": 1,
+			"pattern": "^\\d{7,8}[A-Z]{1,2}$"
+          },
+          "endDate": {
+            "type": "string",
+            "example": "31/12/2027",
+            "minLength": 1,
+			"description": "Account end date (DD/MM/YYYY)"
+          }
+        },
+        "required": [
+          "endDate",
+          "investorRegNumber",
+          "providerRegNumber"
+        ]
+      }
+    }
+  }
+}
