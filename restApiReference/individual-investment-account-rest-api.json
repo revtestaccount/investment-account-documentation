@@ -124,7 +124,11 @@
                 {
                     "200":
                     {
-                        "description": "Eligibility result"
+                        "description": "Eligibility result",
+                        "schema":
+                        {
+                            "$ref": "#/components/schemas/EligibilityResponse"
+                        }
                     },
                     "400":
                     {
@@ -149,10 +153,6 @@
                         {
                             "$ref": "#/components/schemas/ErrorResponse"
                         }
-                    },
-                    "404":
-                    {
-                        "description": "Customer ineligible for Individual Investment Account"
                     },
                     "415":
                     {
@@ -358,19 +358,14 @@
     {
         "schemas":
         {
-            "HandshakeResponse":
+            "EligibilityResponse":
             {
                 "type": "object",
                 "properties":
                 {
-                    "status":
+                    "response":
                     {
-                        "type": "string"
-                    },
-                    "timestamp":
-                    {
-                        "type": "string",
-                        "format": "date-time"
+                        "type": "boolean"
                     }
                 }
             },

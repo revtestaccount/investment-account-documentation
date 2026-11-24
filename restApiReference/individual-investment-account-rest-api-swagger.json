@@ -23,8 +23,9 @@
                     {
                         "name": "softwareUsed",
                         "in": "query",
-                        "schema": {
-                          "type": "string"
+                        "schema":
+                        {
+                            "type": "string"
                         },
                         "description": "Name of third party software product.",
                         "required": true
@@ -32,8 +33,9 @@
                     {
                         "name": "softwareVersion",
                         "in": "query",
-                        "schema": {
-                          "type": "string"
+                        "schema":
+                        {
+                            "type": "string"
                         },
                         "description": "Version of third party software product.",
                         "required": true
@@ -41,8 +43,9 @@
                     {
                         "name": "accountProviderRegistrationNumber ",
                         "in": "query",
-                        "schema": {
-                          "type": "string"
+                        "schema":
+                        {
+                            "type": "string"
                         },
                         "description": "Account Provider's Investment Account tax registration number. Conditionally optional, required if submission is filed using an agent cert.",
                         "required": false
@@ -50,8 +53,9 @@
                     {
                         "name": "agentTain",
                         "in": "query",
-                        "schema": {
-                          "type": "string"
+                        "schema":
+                        {
+                            "type": "string"
                         },
                         "description": "Tax Advisor Identification Number. Conditionally optional, required if submission is filed using an agent cert.",
                         "required": false
@@ -137,7 +141,17 @@
                 {
                     "200":
                     {
-                        "description": "Customer is eligible for Individual Investment Account"
+                        "description": "Result of the Investor eligiblity check for Individual Investment Account: Pass/fail",
+                        "content":
+                        {
+                            "application/json":
+                            {
+                                "schema":
+                                {
+                                    "$ref": "#/components/schemas/EligibilityResponse"
+                                }
+                            }
+                        }
                     },
                     "400":
                     {
@@ -180,10 +194,6 @@
                                 }
                             }
                         }
-                    },
-                    "404":
-                    {
-                        "description": "Customer ineligible for Individual Investment Account"
                     },
                     "415":
                     {
@@ -449,6 +459,17 @@
     {
         "schemas":
         {
+            "EligibilityResponse":
+            {
+                "type": "object",
+                "properties":
+                {
+                    "response":
+                    {
+                        "type": "boolean"
+                    }
+                }
+            },
             "IiaResponse":
             {
                 "type": "object",
