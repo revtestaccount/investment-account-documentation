@@ -56,7 +56,7 @@
         "anchor": "REST_API_Reference",
         "type": "Link",
         "environment": "PIT Current Version",
-        "dateLastUpdated": "24/11/2026",
+        "dateLastUpdated": "25/11/2026",
         "category": "navigation"
       },
       {
@@ -65,7 +65,7 @@
         "anchor": "REST_Open_API_Specification",
         "type": "API File",
         "environment": "PIT Current Version",
-        "dateLastUpdated": "24/11/2026",
+        "dateLastUpdated": "25/11/2026",
         "category": "navigation"
       },
       {
@@ -129,6 +129,15 @@
         "type": "PDF",
         "environment": "All Versions",
         "dateLastUpdated": "11/11/2026",
+        "category": "download"
+      },
+      {
+        "link": "Forum/slides/Investment Account Forum Meeting 3 Slides.pdf",
+        "description": "Forum 3 presentation slides",
+        "anchor": "Forum 3 Presentation",
+        "type": "PDF",
+        "environment": "All Versions",
+        "dateLastUpdated": "25/11/2026",
         "category": "download"
       }
     ]

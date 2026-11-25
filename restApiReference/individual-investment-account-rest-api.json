@@ -363,7 +363,7 @@
                 "type": "object",
                 "properties":
                 {
-                    "response":
+                    "eligibility":
                     {
                         "type": "boolean"
                     }
@@ -540,7 +540,7 @@
                         "type": "string",
                         "example": "01/01/1970",
                         "minLength": 1,
-                        "description": "Investor's date of birth (DD/MM/YYYY)"
+                        "description": "Investor's date of birth (ISO 8601: YYYY-MM-DD)"
                     }
                 },
                 "required":
@@ -596,14 +596,14 @@
                         "type": "string",
                         "example": "01/01/1970",
                         "minLength": 1,
-                        "description": "Investor's date of birth (DD/MM/YYYY)"
+                        "description": "Investor's date of birth (ISO 8601: YYYY-MM-DD)"
                     },
                     "startDate":
                     {
                         "type": "string",
                         "example": "01/01/2027",
                         "minLength": 1,
-                        "description": "Account start date (DD/MM/YYYY)"
+                        "description": "Account start date (ISO 8601: YYYY-MM-DD)"
                     }
                 },
                 "required":
@@ -643,7 +643,7 @@
                         "type": "string",
                         "example": "31/12/2027",
                         "minLength": 1,
-                        "description": "Account end date (DD/MM/YYYY)"
+                        "description": "Account end date (ISO 8601: YYYY-MM-DD)"
                     }
                 },
                 "required":
